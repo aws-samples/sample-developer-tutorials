@@ -9,6 +9,15 @@ Parameters:
     Type: String
     Default: Small
     AllowedValues: [Small, Large]
+  DirectoryPassword:
+    Type: String
+    NoEcho: true
+    Default: 'TutorialPass123!'
+    Description: >-
+      Administrator password for the Simple AD directory. Supplied as a
+      NoEcho parameter so it is not echoed in the console or events. Override
+      with --parameter-overrides DirectoryPassword=... to avoid the default.
+    MinLength: 8
   VpcId:
     Type: AWS::EC2::VPC::Id
     Description: VPC for the directory (use default VPC)
@@ -24,7 +33,7 @@ Resources:
     Type: AWS::DirectoryService::SimpleAD
     Properties:
       Name: !Ref DirectoryName
-      Password: 'TutorialPass123!'
+      Password: !Ref DirectoryPassword
       Size: !Ref DirectorySize
       VpcSettings:
         VpcId: !Ref VpcId
